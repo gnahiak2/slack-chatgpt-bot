@@ -1,0 +1,106 @@
+display_information:
+  name: ChatGPT
+  description: Personal ChatGPT agent for Slack conversations
+  long_description: Runs an isolated OpenAI Codex agent for each Slack user, with per-user sign-in, scheduled tasks, memory, connectors and skills.
+  background_color: "#1a1d21"
+
+features:
+  app_home:
+    home_tab_enabled: true
+    messages_tab_enabled: false
+    messages_tab_read_only_enabled: true
+  bot_user:
+    display_name: ChatGPT
+    always_online: true
+  slash_commands:
+    - command: /chatgpt-login
+      url: https://example.com/slack/events
+      description: Connect your OpenAI API key
+      usage_hint: Open a private form to save your OpenAI API key
+      should_escape: false
+    - command: /chatgpt-logout
+      url: https://example.com/slack/events
+      description: Disconnect your OpenAI API key
+      usage_hint: Remove your saved OpenAI API key and credential
+      should_escape: false
+    - command: /chatgpt-reset
+      url: https://example.com/slack/events
+      description: Reset this conversation session
+      usage_hint: Clear the saved conversation session for this conversation
+      should_escape: false
+    - command: /chatgpt-model
+      url: https://example.com/slack/events
+      description: Choose your default model
+      usage_hint: Open a form to select the model used for your runs
+      should_escape: false
+
+oauth_config:
+  redirect_urls:
+    - https://example.com/slack/oauth/callback
+  scopes:
+    user:
+      - canvases:read
+      - canvases:write
+      - channels:history
+      - channels:read
+      - channels:write
+      - chat:write
+      - emoji:read
+      - files:read
+      - files:write
+      - groups:history
+      - groups:read
+      - groups:write
+      - im:history
+      - im:read
+      - im:write
+      - lists:read
+      - lists:write
+      - mpim:history
+      - mpim:read
+      - mpim:write
+      - pins:read
+      - pins:write
+      - reactions:read
+      - reactions:write
+      - search:read.files
+      - search:read.im
+      - search:read.mpim
+      - search:read.private
+      - search:read.public
+      - search:read.users
+      - todos:read
+      - todos:write
+      - users:read
+    bot:
+      - app_mentions:read
+      - channels:history
+      - channels:read
+      - chat:write
+      - files:read
+      - files:write
+      - groups:history
+      - groups:read
+      - im:history
+      - im:read
+      - reactions:read
+      - reactions:write
+      - users:read
+
+settings:
+  event_subscriptions:
+    request_url: https://example.com/slack/events
+    bot_events:
+      - app_home_opened
+      - app_mention
+      - message.channels
+      - message.groups
+      - message.im
+      - reaction_added
+  interactivity:
+    is_enabled: true
+    request_url: https://example.com/slack/events
+  is_mcp_enabled: true
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

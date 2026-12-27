@@ -1,0 +1,58 @@
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /app/data
+      WORKSPACES_DIR: /app/workspaces
+      AGENT_STATE_DIR: /app/agent-state
+      CONTAINER_UID_BOUNDARY: "true"
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    user: "0:0"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      # chown() in uid allocation and file/directory ownership setup.
+      - CHOWN
+      # Root reads/writes inside per-user 0700 directories owned by agent uids.
+      - DAC_OVERRIDE
+      # chmod() on files/directories owned by agent uids.
+      - FOWNER
+      # Signal Codex child process groups running as agent uids.
+      - KILL
+      # Spawn helpers and setpriv children with a different gid.
+      - SETGID
+      # Spawn helpers and setpriv children with a different uid.
+      - SETUID
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=512m,mode=1777
+    pids_limit: 512
+    mem_limit: 2g
+    volumes:
+      - data:/app/data
+      - workspaces:/app/workspaces
+      - agent-state:/app/agent-state
+    healthcheck:
+      test:
+        - CMD
+        - bun
+        - -e
+        - "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/healthz').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  data:
+  workspaces:
+  agent-state:

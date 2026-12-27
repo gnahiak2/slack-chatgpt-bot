@@ -111,3 +111,13 @@ dist
 
 # TernJS port file
 .tern-port
+
+# Local runtime state and secrets
+.env
+secrets/
+data/
+workspaces/
+agent-state/
+dist/
+node_modules/
+.DS_Store
